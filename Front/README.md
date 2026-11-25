@@ -63,6 +63,56 @@ npm --prefix Front run dev:mock
 
 루트에서는 `npm run check:front`, `npm run build:front`로 같은 검사와 빌드를 실행할 수 있습니다.
 
+## Storybook
+
+저장소 루트에서 실행합니다. 앱 서버와 백엔드 없이 각 UI 상태를 열 수 있습니다.
+
+```sh
+npm --prefix Front run storybook
+npm --prefix Front run build-storybook
+```
+
+기본 주소는 http://127.0.0.1:6006 이고, 정적 빌드는 `Front/storybook-static/`에 생성됩니다.
+
+- [리허설 평가금액 그래프](http://127.0.0.1:6006/?path=/story/rehearsal-result-value-chart--long-history)에서 그래프를 휠로 확대하고 `3년`을 누릅니다. 단기 데이터 스토리에서는 기간 선택이 숨겨집니다.
+- [Chapter 2 자산 배분](http://127.0.0.1:6006/?path=/story/learning-chapter-2-allocation--under-total)에서 현금을 10%로 바꿔 합계 100%를 만든 뒤 이유를 하나 선택하고 `배분 결과 확인하기`를 누릅니다.
+- [공통 버튼](http://127.0.0.1:6006/?path=/story/ui-button--default)의 기본·로딩·비활성 상태를 비교할 수 있습니다.
+
+### Chapter 1 학습 목차 시연
+
+1. [학습 중](http://127.0.0.1:6006/?path=/story/learning-chapter-1-table-of-contents--in-progress)을 열고 목차의 `3. 주식·채권·금·현금`을 눌러 해당 묶음의 첫 페이지로 이동합니다. 마지막으로 답안을 제출한 묶음이 3번이라 4~7번은 비활성 상태입니다.
+2. [수료 후](http://127.0.0.1:6006/?path=/story/learning-chapter-1-table-of-contents--completed)를 열면 브라우저 도달 기록이 비어 있어도 서버 수료 상태로 전체 목차가 열립니다. `7. 수익률과 최대 낙폭`을 눌렀다가 1번을 눌러 복습 이동을 확인합니다.
+
+### Chapter 3 전략 실행 시연
+
+각 스토리는 예시 백테스트 응답에 맞는 배분을 실제 입력 화면에 채워 둡니다. 준비가 끝나면 `이 전략으로 실행하기`를 누릅니다.
+
+1. [실행 대기](http://127.0.0.1:6006/?path=/story/learning-chapter-3-strategy--pending)에서 실행 중 화면과 비활성 버튼을 확인합니다. 약 2초 뒤 결과로 이동합니다.
+2. [시간 초과 후 재시도](http://127.0.0.1:6006/?path=/story/learning-chapter-3-strategy--timeout-and-retry)에서 시간 초과 안내와 유지된 배분을 확인하고 `다시 실행하기`를 눌러 결과를 엽니다.
+3. [실행 성공](http://127.0.0.1:6006/?path=/story/learning-chapter-3-strategy--success)에서 첫 실행으로 결과가 열리는지 확인합니다.
+
+### 로그인과 세션 만료 시연
+
+1. [세션 만료 후 원래 화면 복귀](http://127.0.0.1:6006/?path=/story/auth-login--session-expired)를 열면 학습 화면에 대한 모의 요청이 401을 반환하고 로그인에 만료 안내가 표시됩니다. 예시 이메일 `storybook@example.test`와 예시 비밀번호 `demo-pass`로 로그인합니다. 복귀한 학습 화면 위에 `/learning/chapters/1/C1-10?mockScenario=learning-content-delay`가 표시되는지 확인합니다.
+2. [로그인 실패](http://127.0.0.1:6006/?path=/story/auth-login--invalid-credentials)를 열면 잘못된 예시 비밀번호를 자동으로 제출합니다. 로그인 폼에 남아 입력 확인 안내가 표시되는지 확인합니다. 직접 재현하려면 잘못된 예시 비밀번호로 로그인 버튼을 다시 누릅니다.
+
+### 마이페이지 보관함 시연
+
+1. [저장순·누적 수익률순과 쪽 이동](http://127.0.0.1:6006/?path=/story/my-page-archive--sorting-and-pagination)에서 저장 일시 역순의 첫 전략이 `균형 배분`인지 확인합니다. `누적 수익률순`을 누르면 `주식 성장형`이 맨 위로 올라옵니다. 3쪽으로 이동하면 수익률이 가장 낮은 `현금 비중 확대`만 표시됩니다. 1쪽으로 돌아가 `저장 일시 역순`을 누르면 초기 순서를 다시 볼 수 있습니다.
+2. [2쪽에서 삭제 취소 후 확정](http://127.0.0.1:6006/?path=/story/my-page-archive--delete-last-on-page)에서 2쪽으로 이동해 `현금 비중 확대`의 `삭제`를 누릅니다. `취소`하면 2쪽과 전략 4개가 유지됩니다. 다시 모달을 열어 `삭제하기`를 누르면 2쪽이 사라지고 1쪽에 남은 전략 3개가 표시됩니다. 스토리를 다시 열면 예시 목록이 복원됩니다.
+
+### 전략 실험실 보관함 불러오기 시연
+
+1. [안정형 전략 불러오기와 설정 수정](http://127.0.0.1:6006/?path=/story/rehearsal-restore-saved-strategy--stable-strategy)에서 `보관함 전략 → 안정형 전략`을 누릅니다.
+2. 분석 기간(2020.01.01~2025.01.01)과 KODEX 200·삼성전자 투자금(각 200만원), 채권 300만원, 금 200만원, 현금 100만원이 채워지고 초기 투자금이 1,000만원으로 표시되는지 확인합니다.
+3. `현금 투자금`을 100에서 150으로 바꿉니다. 초기 투자금이 1,050만원으로 갱신됩니다. 같은 전략을 다시 불러오면 현금 100만원과 합계 1,000만원이 복원됩니다.
+
+### 전략 실험실 결과 저장 시연
+
+1. [이름 입력 후 보관함에 저장](http://127.0.0.1:6006/?path=/story/rehearsal-save-result--save-strategy)을 열고 `이 전략 저장하기`를 누릅니다. 이름을 비워 두거나 공백만 입력하면 `저장하기` 버튼이 비활성화됩니다.
+2. 전략 이름에 `주식·채권 균형 전략`을 입력한 뒤 `저장하기`를 누릅니다. 약 2초 동안 `저장 중`이 표시되고 입력과 저장 버튼이 비활성화됩니다.
+3. 모달이 닫히고 결과 화면의 저장 버튼 자리에 `보관함에 저장했어요.`가 표시됩니다. 스토리를 새로고침하면 예시 결과에서 다시 시작할 수 있습니다.
+
 ## 디렉터리 구조
 
 ```text
