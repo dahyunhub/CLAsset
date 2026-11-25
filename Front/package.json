@@ -11,6 +11,8 @@
   "scripts": {
     "dev": "vite",
     "dev:mock": "vite --mode mock",
+    "storybook": "storybook dev --host 127.0.0.1 -p 6006",
+    "build-storybook": "storybook build",
     "test": "vitest run",
     "build": "npm run typecheck && vite build",
     "preview": "vite preview",
@@ -32,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
+    "@storybook/react-vite": "^10.6.8",
     "@tailwindcss/vite": "4.3.3",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.7",
@@ -46,6 +49,7 @@
     "globals": "16.0.0",
     "jsdom": "26.1.0",
     "prettier": "3.9.6",
+    "storybook": "^10.6.8",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3",
     "typescript-eslint": "8.69.0",

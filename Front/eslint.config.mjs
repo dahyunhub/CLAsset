@@ -11,6 +11,7 @@ export default [
     ignores: [
       '**/node_modules/**',
       '**/dist/**',
+      '**/storybook-static/**',
       '**/build/**',
       'local-only/**',
       '**/coverage/**',
